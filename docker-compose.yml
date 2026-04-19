@@ -1,0 +1,34 @@
+services:
+    mysql:
+        image: mysql:8.0
+        container_name: face-attendance-mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpass
+            MYSQL_DATABASE: face_attendance
+            MYSQL_USER: face_user
+            MYSQL_PASSWORD: face_pass
+            TZ: Asia/Phnom_Penh
+        ports:
+            - "3307:3306"
+        volumes:
+            - mysql_data:/var/lib/mysql
+        command: --default-authentication-plugin=mysql_native_password
+
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin:latest
+        container_name: face-attendance-phpmyadmin
+        restart: unless-stopped
+        depends_on:
+            - mysql
+        environment:
+            PMA_HOST: mysql
+            PMA_PORT: 3306
+            PMA_USER: root
+            PMA_PASSWORD: rootpass
+            UPLOAD_LIMIT: 256M
+        ports:
+            - "8081:80"
+
+volumes:
+    mysql_data:
