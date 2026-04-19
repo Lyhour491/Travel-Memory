@@ -50,7 +50,7 @@ Route::prefix('v1')->group(function () {
 
         // =========================
         // MEMORIES (GLOBAL ACCESS)
-        // =========================
+        // =========================aaaa
         Route::prefix('memories')->group(function () {
 
             Route::get('/{memory}', [MemoryController::class, 'show']);
